@@ -748,6 +748,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   scoreText: {fileID: 325473019}
   gameOverPanel: {fileID: 283861270}
+  audioSource: {fileID: 0}
+  deathSound: {fileID: 8300000, guid: e81fbbac2d9ed4571a2ef8c21bc73de3, type: 3}
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0

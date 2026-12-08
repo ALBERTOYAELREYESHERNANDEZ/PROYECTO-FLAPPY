@@ -7,11 +7,18 @@ public class GameManager : MonoBehaviour // ES UNA CLASE DE POO
     //ESTA INSTANCIA PERMITE QUE PUEDA ACCEDER A LOS DEMAS CODIGOS
     public static GameManager Instance { get; private set; }
 
+    
+
     //SE SERIALIZA PARA OBSERVAR EN EL INSPECTOR EN UNITY
     //ESTE ES PARA EL NIVEL DE VICTORIAS EN TEXTO 
     [SerializeField] private TextMeshProUGUI scoreText;
     //ES EL PANEL DE FIN DE PARTIDA AL MORIR 
     [SerializeField] private GameObject gameOverPanel;
+
+    [Header("AUDIO DE GAME OVER")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip deathSound; 
+
 
     private int score = 0; //VARIABLE PARA LA PUNTUACION
     private bool isGameOver = false; //VARIABLE PARA EL PANEL DE FIN DE JUEGO
@@ -64,15 +71,19 @@ public class GameManager : MonoBehaviour // ES UNA CLASE DE POO
         }
     }
 
-    //METODO QUE INVOCA EL PERSONAJE AL COLISIONAR
-    // METODO QUE INVOCA EL PERSONAJE AL COLISIONAR
+    
 public void GameOver()
 {
     if (isGameOver) return;
 
     isGameOver = true;
 
-    // GUARDAR O VERIFICAR SI ENTRA EN EL TOP 5
+    // Reproducir sonido de muerte antes de pausar o abrir el panel
+    if (audioSource != null && deathSound != null)
+    {
+        audioSource.PlayOneShot(deathSound);
+    }
+
     if (ScoreManager.Instance != null)
     {
         ScoreManager.Instance.CheckAndSaveScore(score);
@@ -82,8 +93,7 @@ public void GameOver()
     {
         gameOverPanel.SetActive(true);
     }
-
-    // PAUSAR EL TIEMPO DEL JUEGO
+ // PAUSAR EL TIEMPO DEL JUEGO
     Time.timeScale = 0f;
 }
 
@@ -98,4 +108,6 @@ public void GameOver()
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
 
     }
+
+
 }
