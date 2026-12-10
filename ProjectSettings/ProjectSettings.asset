@@ -14,7 +14,7 @@ PlayerSettings:
   accelerometerFrequency: 60
   companyName: EPIGAMES
   productName: PROYECTO FLAPPY
-  defaultCursor: {fileID: 2800000, guid: 367652b2e8eb0ed48ae7554586812dd0, type: 3}
+  defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
   m_ShowUnitySplashScreen: 1
@@ -296,7 +296,7 @@ PlayerSettings:
   - m_BuildTarget: 
     m_Icons:
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: 367652b2e8eb0ed48ae7554586812dd0, type: 3}
+      m_Icon: {fileID: 2800000, guid: a91252e9b69914afbb8aba4a44f43ddd, type: 3}
       m_Width: 128
       m_Height: 128
       m_Kind: 0
@@ -363,9 +363,7 @@ PlayerSettings:
       m_Height: 36
       m_Kind: 0
       m_SubKind: 
-    - m_Textures:
-      - {fileID: 2800000, guid: 367652b2e8eb0ed48ae7554586812dd0, type: 3}
-      - {fileID: 0}
+    - m_Textures: []
       m_Width: 432
       m_Height: 432
       m_Kind: 2

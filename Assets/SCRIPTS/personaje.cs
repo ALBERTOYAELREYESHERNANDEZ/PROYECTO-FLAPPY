@@ -24,11 +24,26 @@ public class personaje : MonoBehaviour
         // SI EL PERSONAJE ESTA MUERTO O EL GAME MANAGER MARCA GAME OVER IGNORAR ENTRADA
         if (isDead || (GameManager.Instance != null && GameManager.Instance.IsGameOver)) return;
 
-        // DETECTAR BARRA ESPACIADORA O CLIC IZQUIERDO Y TOCAR PANTALLA
-        if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))
+        // DETECTAR BARRA ESPACIADORA, CLIC IZQUIERDO O TOQUE NUEVO EN PANTALLA (ANDROID)
+        if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0) || HasNewTouch())
         {
             Jump();
         }
+    }
+
+    private bool HasNewTouch()
+    {
+        if (Input.touchCount > 0)
+        {
+            for (int i = 0; i < Input.touchCount; i++)
+            {
+                if (Input.GetTouch(i).phase == TouchPhase.Began)
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private void Jump()

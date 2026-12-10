@@ -1,50 +1,46 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class ScenesManager : MonoBehaviour
+public class SceneController : MonoBehaviour
 {
-    [Header("CONFIGURACION DE ESCENAS (ARRASTRA AQUI LOS ARCHIVOS DE ESCENA)")]
-    [SerializeField] private Object escenaInicio;
-    [SerializeField] private Object escenaGame;
-    [SerializeField] private Object escenaCreditos;
+    [Header("NOMBRES EXACTOS DE ESCENAS (IGUAL QUE EN BUILD SETTINGS)")]
+    [SerializeField] private string nombreEscenaInicio = "INICIO";
+    [SerializeField] private string nombreEscenaGame = "GAME";
+    [SerializeField] private string nombreEscenaCreditos = "CREDITOS";
 
-    // METODO PARA IR A LA ESCENA DE JUEGO
     public void LoadGameScene()
     {
-        Time.timeScale = 1f; // Restaurar el tiempo por si venimos de Game Over
-        LoadSceneByAsset(escenaGame);
+        Time.timeScale = 1f;
+        CargarEscenaSegura(nombreEscenaGame);
     }
 
-    // METODO PARA IR A LA ESCENA DE CREDITOS
     public void LoadCreditsScene()
     {
-        LoadSceneByAsset(escenaCreditos);
+        Time.timeScale = 1f;
+        CargarEscenaSegura(nombreEscenaCreditos);
     }
 
-    // METODO PARA REGRESAR A LA ESCENA INICIO
     public void LoadInicioScene()
     {
-        LoadSceneByAsset(escenaInicio);
+        Time.timeScale = 1f;
+        CargarEscenaSegura(nombreEscenaInicio);
     }
 
-    // METODO AUXILIAR PRIVADO PARA CARGAR LA ESCENA USANDO EL OBJETO ARRASTRADO
-    private void LoadSceneByAsset(Object sceneAsset)
+    private void CargarEscenaSegura(string sceneName)
     {
-        if (sceneAsset != null)
+        if (string.IsNullOrEmpty(sceneName))
         {
-            string sceneName = sceneAsset.name;
+            Debug.LogError("El nombre de la escena está vacío en SceneController.");
+            return;
+        }
+
+        if (Application.CanStreamedLevelBeLoaded(sceneName))
+        {
             SceneManager.LoadScene(sceneName);
         }
         else
         {
-            Debug.LogError("¡ERROR! No se ha asignado ninguna escena en el Inspector para este botón.");
+            Debug.LogError("La escena '" + sceneName + "' no existe o no está agregada en Build Settings.");
         }
-    }
-
-    // METODO PARA SALIR DEL JUEGO
-    public void QuitGame()
-    {
-        Debug.Log("SALIENDO DEL JUEGO...");
-        Application.Quit();
     }
 }
